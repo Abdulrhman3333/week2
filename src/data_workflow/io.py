@@ -5,7 +5,7 @@ def read_orders_csv(path: Path):
     return pd.read_csv(path,dtype={"order_id": "string", "user_id": "string"},na_values=["", "null", "None", "NA", "N/A" ],keep_default_na=True)
 
 def read_users_csv(path: Path):
-    return pd.read_csv(path,dtype={"order_id": "string", "user_id": "string"},na_values=["", "null", "None", "NA", "N/A" ],keep_default_na=True)
+    return pd.read_csv(path,dtype={"user_id": "string"},na_values=["", "null", "None", "NA", "N/A" ],keep_default_na=True)
 
 def read_parquet(path: Path):
     return pd.read_parquet(path)

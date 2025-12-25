@@ -3,16 +3,15 @@ from pathlib import Path
 
 def require_columns(df: pd.DataFrame, cols: list[str]) -> None:
     for col in cols:
-        assert col not in df.columns , f"Missing required column: {col}"
+        assert col in df.columns , f"Missing required column: {col}"
 
 def assert_non_empty(df: pd.DataFrame, name: str = "df") -> None:
     assert not df.empty, f"{name} is empty"
 
 def assert_unique_key(df: pd.DataFrame, key: str, *, allow_na: bool = False) -> None:
-    if allow_na:
-        assert df[key].duplicated(keep=False).all() , f'found duplicated values in {key}'
-    else:
-        assert not df[key].notna().all(), f'found na values in {key}'
+    if not allow_na:
+        assert df[key].notna().all(), f'found na values in {key}'
+    assert not df[key].duplicated(keep=False).any() , f'found duplicated values in {key}'
 
 def assert_in_range(s: pd.Series, lo=None, hi=None, name: str = "value") -> None:
     non_missing = s.dropna()
