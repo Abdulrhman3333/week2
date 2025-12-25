@@ -53,4 +53,4 @@ def iqr_bounds(s: pd.Series, k: float = 1.5) -> tuple[float, float]:
     return (lower_bound,upper_bound)
 
 def winsorize(s: pd.Series, lo: float = 0.01, hi: float = 0.99) -> pd.Series:
-    return s.clip(lo, hi)
+    return s.clip(s.quantile(lo), s.quantile(hi))
